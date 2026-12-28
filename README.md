@@ -2,7 +2,7 @@
 
 A browser extension that puts a daily time limit on distracting websites. When the time is up, the site is blocked until midnight.
 
-![The popup, listing sites with their daily limits](store/screenshot-1.png)
+![The popup, listing sites with their daily limits](screenshot.png)
 
 - Instagram, X, TikTok, Facebook, YouTube, Reddit, Threads and Pinterest start at 30 minutes a day.
 - Add, change or remove any site from the toolbar popup. A limit of 0 always blocks it.

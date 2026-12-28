@@ -12,6 +12,4 @@ Don't Scroll Too Far checks which sites you visit, on your device, to apply your
 
 **Deleting it.** Removing the extension deletes everything it stored.
 
-**Limited use.** This extension uses browsing data only to apply your time limits, and complies with the [Chrome Web Store User Data Policy](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq), including the Limited Use requirements.
-
 Questions: [open an issue](https://github.com/henriqfranco/dont-scroll-too-far/issues).
