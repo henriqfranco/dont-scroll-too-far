@@ -1,0 +1,69 @@
+/* Greys come from browser chrome and scrollbars; --stop only ever means "limit reached". */
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #28292c);
+  --fill: light-dark(#f1f2f4, #37383c);
+  --track: light-dark(#dfe1e5, #4d4e54);
+  --muted: light-dark(#5f6368, #a9abb0);
+  --ink: light-dark(#202124, #e8eaed);
+  --stop: light-dark(#d4301c, #ff7d6b);
+}
+
+* { box-sizing: border-box; }
+/* Font is set here, not on :root, because Chrome shrinks body text on extension pages. */
+body { margin: 0; background: var(--surface); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+h1, p, ul { margin: 0; padding: 0; }
+:focus-visible, label:focus-within { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* Popup */
+.popup { width: 340px; padding: 20px; }
+.popup h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 16px; }
+.popup > p { margin-top: 16px; font-size: 12px; color: var(--muted); }
+
+input, button { font: inherit; color: inherit; background: none; border: 0; border-radius: 6px; height: 28px; }
+input::placeholder { color: var(--muted); opacity: 1; }
+label { flex: none; padding-right: 8px; border-radius: 6px; background: var(--fill); color: var(--muted); }
+label input { width: 40px; padding: 0 2px 0 0; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; appearance: textfield; }
+label input:focus-visible { outline: 0; }
+label input::-webkit-inner-spin-button { display: none; }
+button { cursor: pointer; }
+
+form { display: flex; align-items: center; gap: 4px; padding: 4px; margin-bottom: 16px; border-radius: 10px; background: var(--fill); }
+form [name='site'] { flex: 1; min-width: 0; padding: 0 8px; }
+form button { padding: 0 14px; background: var(--ink); color: var(--surface); font-weight: 600; }
+
+/* Browsers cap popups at 600px, so the list scrolls inside it and the add bar stays put. */
+ul { list-style: none; max-height: 396px; overflow-y: auto; scrollbar-width: thin; margin-right: -20px; padding-right: 20px; }
+li { display: flex; align-items: center; min-height: 44px; }
+/* A small scrollbar: the thumb reaches the bottom when the day's time is gone. */
+li::before {
+  content: '';
+  width: 4px;
+  height: 32px;
+  margin-right: 14px;
+  border-radius: 2px;
+  background: linear-gradient(var(--thumb, var(--ink)) 0 0) 0 calc(var(--used) * 100%) / 100% 12px no-repeat var(--track);
+}
+li:has(small:empty) { --thumb: color-mix(in srgb, var(--muted) 45%, var(--track)); }
+li.over { --thumb: var(--stop); }
+li.over small { color: var(--stop); }
+li span { flex: 1; min-width: 0; line-height: 1.3; overflow-wrap: anywhere; }
+li b, li small { display: block; }
+li b { font-weight: 500; }
+li small { font-size: 12px; color: var(--muted); }
+@media (hover: hover) { li:not(:hover, :focus-within) label { background: none; } }
+.remove { width: 28px; margin: 0 -8px 0 4px; padding: 0; color: var(--muted); font-size: 18px; line-height: 1; }
+.remove:hover { background: var(--fill); color: var(--ink); }
+
+/* Blocked page: you are at the very bottom, and so is the scrollbar. */
+.blocked { min-height: 100vh; display: flex; align-items: flex-end; padding: clamp(28px, 6vw, 88px); padding-right: clamp(64px, 12vw, 176px); }
+.blocked h1 { font-size: clamp(40px, 7.5vw, 104px); font-weight: 600; line-height: 1; letter-spacing: -0.045em; margin-bottom: 0.35em; }
+.blocked p { font-size: 18px; max-width: 36em; margin-top: 8px; color: var(--muted); }
+.blocked b { font-weight: 500; color: var(--ink); }
+.blocked a { color: var(--ink); text-underline-offset: 3px; }
+.scrollbar { position: fixed; inset: 0 0 0 auto; width: clamp(24px, 3vw, 44px); background: var(--fill); }
+.scrollbar::before { content: ''; position: absolute; inset: auto 6px 6px; height: 30vh; border-radius: 99px; background: var(--stop); }
+@media (prefers-reduced-motion: no-preference) {
+  .scrollbar::before { animation: scroll-down 0.9s cubic-bezier(0.5, 0, 0.1, 1); }
+}
+@keyframes scroll-down { from { bottom: calc(70vh - 6px); } }

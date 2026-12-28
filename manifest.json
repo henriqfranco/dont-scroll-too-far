@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Don't Scroll Too Far",
+  "version": "1.0.0",
+  "description": "Daily time limits for social media and any other site that eats your day.",
+  "icons": { "128": "icon-store.png" },
+  "action": { "default_popup": "popup.html", "default_icon": "icon.png" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["shared.js", "content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["blocked.html"], "matches": ["*://*/*"] }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "dont-scroll-too-far@extension",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

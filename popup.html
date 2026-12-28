@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Don't Scroll Too Far</title>
+<link rel="stylesheet" href="style.css">
+<body class="popup">
+  <h1>Don't Scroll Too Far</h1>
+
+  <form>
+    <input name="site" placeholder="Add a website" aria-label="Site to limit" autocomplete="off" spellcheck="false" required>
+    <label><input name="minutes" type="number" min="0" max="1440" value="30" required aria-label="Minutes a day"> min</label>
+    <button>Add</button>
+  </form>
+
+  <ul></ul>
+  <p>Limits are per day and reset at midnight.</p>
+
+  <template>
+    <li>
+      <span><b></b><small></small></span>
+      <label><input type="number" min="0" max="1440" required> min</label>
+      <button class="remove" type="button">×</button>
+    </li>
+  </template>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

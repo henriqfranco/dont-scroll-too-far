@@ -1,0 +1,17 @@
+# Pushing a tag like v1.0.0 tests the extension and publishes a release with the zip.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: node test.js
+      - run: ./build.sh
+      - run: gh release create "$GITHUB_REF_NAME" dont-scroll-too-far.zip --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
